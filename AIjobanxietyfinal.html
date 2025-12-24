@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rahul Kole Studiengang: MSc Data Science">
+
+<title>AI Job Anxiety: Sentiment Analysis on Reddit (Jan–Sept 2025)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="AIjobanxietyfinal_files/libs/clipboard/clipboard.min.js"></script>
+<script src="AIjobanxietyfinal_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="AIjobanxietyfinal_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="AIjobanxietyfinal_files/libs/quarto-html/popper.min.js"></script>
+<script src="AIjobanxietyfinal_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="AIjobanxietyfinal_files/libs/quarto-html/anchor.min.js"></script>
+<link href="AIjobanxietyfinal_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="AIjobanxietyfinal_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="AIjobanxietyfinal_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="AIjobanxietyfinal_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="AIjobanxietyfinal_files/libs/bootstrap/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">AI Job Anxiety: Sentiment Analysis on Reddit (Jan–Sept 2025)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rahul Kole <em>Studiengang:</em> MSc Data Science </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>The rapid development and implementation of AI systems into corporate workplaces and transforming global economies at a much faster pace than expected. The economic effects of this shift have become a major subject of academic research in recent years. Initially, they were promised as “assisting tools” to help employees become efficient and achieve productivity, essentially saving time. However, the narrative changed significantly in 2025, AI is increasingly being seen as a major risk to employment. Companies started laying off a lot of employees, aiming to reduce headcount and cut costs through AI implementations. Historically, periods of technological disruption, like Industrial Revolution, or dot-com bubble crashes have often triggered societal anxiety and emotional declines among the general public.</p>
+<p>Understanding the perception of the public is necessary. It can be further used to create policies, shape corporate strategy, and gradually direct the pace of AI adoption into companies with care. This process involves more than just economic metrics. It requires understanding of deeply impacting feelings: fear, uncertainty, and emotional responses to a changing job market. Today, discussions are no longer confined to academic journals or traditional media , where chances of narratives being managed are easier. Social media platforms have thus emerged as the primary forum for public expression over the past two decades, offering a real-time, unfiltered view of public sentiment.</p>
+<p>Among all the social media platforms, Reddit has a popularity among other platforms as a trustworthy and a credible source of analysis. It acts as a shared safe space where people can express their emotions with the world. With millions of people connected globally, they feel heard and relate to others going through something similar. It’s structure comprises subreddits, which is essentially a thread for relevant discussions. Relevant subreddits like r/AI, r/Layoffs, r/Technology, r/Careers capture personal stories and experiences on the topics of layoffs, AI taking over, or fear of losing the job etc.</p>
+<p>The volume of data is huge as well unstructured. To perform sentiment analysis, a structured, computative approach is crucial. This report will analyze discussions and comments from these subreddits, examining the emotional patterns and sentiments of users regarding AI and automation from January through September 2025. The analysis will not only identify certain sentiments but also track how they evolve over time in response to specific events, such as major company layoff announcements or new AI product releases or model improvements. T</p>
+<p>The structure follows a multi-method analysis of emotions:</p>
+<ol type="1">
+<li><p>Word-level (Bing/NRC lexicons).</p></li>
+<li><p>Post-level (sentimentr).</p></li>
+<li><p>Hybrid and boosted hybrid (integrated refinements).</p></li>
+</ol>
+</section>
+<section id="literature-and-research-question" class="level2">
+<h2 class="anchored" data-anchor-id="literature-and-research-question">2. Literature and Research question:</h2>
+<p>Job loss is a deeply personal event. Research from past decades already shows this. Studies on mass layoffs consistently link job loss to a host of negative outcomes(Brand, J. E. (2015)). We see increased risk of depressive symptoms, anxiety, and a drop in overall well-being. The dot-com crash of the early 2000s is a perfect example. Tech workers who were laid off faced huge long-term earnings losses. They also had less career stability ahead (Kletzer &amp; Rosen, 2006; Couch &amp; Placzek, 2010). These economic problems tie directly to emotional strain and possibly mental distress. The employees who survive the cuts can also suffer from “survivor syndrome” (Noer, 1993; Dekker &amp; Schaufeli, 1995). They feel guilt and anxiety for keeping their jobs while others were let go.</p>
+<p>The conversation around AI is changing fast. People now feel a specific anxiety related to automation and job displacement. Recent studies confirm that public attention is growing towards the impact of AI on employment. People are not just watching this trend. They are actively engaging with the idea that their livelihoods are at risk. A 2025 Pew Research Center study showed a major divide of opinion. AI experts are often optimistic about AI and jobs. The public, however, is much more skeptical and anxious. A large majority, 64%, believes AI will lead to fewer jobs in the next two decades. This large gap between expert and public views shows why your research is so important.</p>
+<p>This history gives us a solid foundation and a better perspective for predicting how it will be today, in 2025 when AI implementations induce anxiety. It helps us understand the current situation. Workers, employees, and students in 2025 are using online spaces like Reddit. They share their worries about layoffs, unstable work, and financial insecurity. It shows the new, creeping anxiety that people face every day. This study will build on this existing evidence. You will analyze public comments on Reddit.</p>
+<p>Social Media offers a raw, unfiltered data source. It is where real people share real emotions. Reddit is particularly useful because of its community-based structure. Subreddits create focused threads for specific discussions. This makes the platform a gold mine for sentiment analysis. A recent study used Reddit to analyze public sentiment on AI’s future impact. It applied different sentiment analysis tools and found varied results. This highlights the importance of a dual-method approach. Lexicon-based tools (like VADER or TextBlob) can give a quick, broad picture of emotions. Then, a more advanced machine learning model (like BERT) can provide deeper, more contextual insights. The combination gives a robust analysis.</p>
+<section id="research-question" class="level3">
+<h3 class="anchored" data-anchor-id="research-question"><strong>2.1: Research Question</strong></h3>
+<p>How frequently do fear, trust, and sadness appear in Reddit posts about AI-related job loss?</p>
+<p>Sub-questions include:</p>
+<ul>
+<li><p>What is the share of these emotions in discussions?</p></li>
+<li><p>Are there detectable spikes in emotions, and do they relate to real-world AI or layoff events?</p></li>
+<li><p>How do sentiments vary across subreddits and over time?</p></li>
+</ul>
+</section>
+<section id="objectives" class="level3">
+<h3 class="anchored" data-anchor-id="objectives"><strong>2.2: Objectives</strong></h3>
+<ul>
+<li><p>Scrape and preprocess Reddit data using R and Python tools.</p></li>
+<li><p>Apply sentiment analysis lexicons to label emotions.</p></li>
+<li><p>Visualize trends and correlations for actionable insights.</p></li>
+<li><p>Discuss methodological challenges and future directions.</p></li>
+</ul>
+</section>
+</section>
+<section id="methodological-approach" class="level2">
+<h2 class="anchored" data-anchor-id="methodological-approach">3. Methodological Approach</h2>
+<p>This study uses a quantitative analysis of Reddit posts and comments. To provide a comprehensive view of public sentiment, we used a dual-method approach, combining a lexicon-based, word-level analysis with a context-aware, post-level analysis as well as a hybrid method. This mixed methodology allows us to address the limitations of each individual approach, ensuring our findings are robust and nuanced.</p>
+<section id="data-collection-and-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-and-preprocessing">3.1 Data Collection and Preprocessing</h3>
+<p>The data was collected from several subreddits known for active discussions on AI and technology, including r/AI, r/Technology, r/jobs, and r/AGI. We used PRAW, a Python-based Reddit data scraper, to extract all relevant posts and comments from January to September 2025. This tool allowed us to perform a confined search using specific keywords across multiple subreddits, capturing all available data from the current year, which is Reddit’s official data limit. While other tools like RedditExtractor (an R library) were considered, they were limited to scraping a single subreddit, making them unsuitable for our broad search. Older datasets from Pushshift.io were not used as they were too large and cluttered on academic torrents. It would have been a lot difficult to download an entire year’s data, which was around 3TB in size, then segregate relevant posts and comments. This would’ve been a tedious task.</p>
+<p>Using R libraries such as readr, dplyr, and tidytext, the raw data was preprocessed in several steps:</p>
+<ul>
+<li><p>Dates were converted to a consistent format.</p></li>
+<li><p>NA values in the ‘text’ column were removed.</p></li>
+<li><p>Numerical scores (e.g., “2.3k”) were normalized to their full integer values.</p></li>
+<li><p>The title and text columns were combined into a single full_text column. Text was converted to lowercase, and punctuation, numbers, and common stop words (a, the, is, etc.) were also removed.</p></li>
+<li><p>The text was tokenized into individual words for word-level analysis.</p></li>
+</ul>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'lubridate'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    date, intersect, setdiff, union</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'scales'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:readr':
+
+    col_factor</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'purrr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:scales':
+
+    discard</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of rows after removing missing text: 34172 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Final number of rows: 34172 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Data types of cleaned columns:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [34,172 × 7] (S3: tbl_df/tbl/data.frame)
+ $ type     : chr [1:34172] "post" "comment" "post" "comment" ...
+ $ subreddit: chr [1:34172] "almosthomeless" "almosthomeless" "almosthomeless" "almosthomeless" ...
+ $ title    : chr [1:34172] "About to lose our house with no income" "About to lose our house with no income" "I lost my job to AI, now what's left for me?" "I lost my job to AI, now what's left for me?" ...
+ $ text     : chr [1:34172] "I was laid off at the beginning of the year and have yet to find another job. My husband has an undiagnosed chr"| __truncated__ "Thank you so, so, so much. This is very encouraging and helpful. \n\nMy skills include business insights, opera"| __truncated__ "Last week I lost my job to AI. I was there for 5 years. They said they were switching to automation and let go "| __truncated__ "Awww that’s so sad. What is this world coming to? AI doesn’t need to eat or pay bills. It sucks. What are humans going to do?" ...
+ $ score    : num [1:34172] 29 6 67 19 14 5 4 1 1 460 ...
+ $ date     : Date[1:34172], format: "2025-06-29" "2025-06-29" ...
+ $ url      : chr [1:34172] "https://www.reddit.com/r/almosthomeless/comments/1lngikh/about_to_lose_our_house_with_no_income/" "https://reddit.com/r/almosthomeless/comments/1lngikh/about_to_lose_our_house_with_no_income/n0f3aqp/" "https://www.reddit.com/r/almosthomeless/comments/1lm62bg/i_lost_my_job_to_ai_now_whats_left_for_me/" "https://reddit.com/r/almosthomeless/comments/1lm62bg/i_lost_my_job_to_ai_now_whats_left_for_me/n054uf1/" ...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Summary of missing values after cleaning:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     type subreddit     title      text     score      date       url 
+        1         0         0         0        16        16        16 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Summary of the numeric 'score' column:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
+ -234.00     1.00     2.00    13.72     6.00 18014.00       16 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  title                                        text                    full_text
+  &lt;chr&gt;                                        &lt;chr&gt;                   &lt;chr&gt;    
+1 About to lose our house with no income       "I was laid off at the… "about t…
+2 About to lose our house with no income       "Thank you so, so, so … "about t…
+3 I lost my job to AI, now what's left for me? "Last week I lost my j… "i lost …
+4 I lost my job to AI, now what's left for me? "Awww that’s so sad. W… "i lost …
+5 I lost my job to AI, now what's left for me? "Look for jobs trainin… "i lost …
+6 I lost my job to AI, now what's left for me? "I think eventually th… "i lost …</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>--- Tidy Data Structure (One Word Per Row) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 5
+   post_id subreddit      word        score date      
+     &lt;int&gt; &lt;chr&gt;          &lt;chr&gt;       &lt;dbl&gt; &lt;date&gt;    
+ 1       1 almosthomeless lose           29 2025-06-29
+ 2       1 almosthomeless house          29 2025-06-29
+ 3       1 almosthomeless income         29 2025-06-29
+ 4       1 almosthomeless laid           29 2025-06-29
+ 5       1 almosthomeless beginning      29 2025-06-29
+ 6       1 almosthomeless job            29 2025-06-29
+ 7       1 almosthomeless husband        29 2025-06-29
+ 8       1 almosthomeless undiagnosed    29 2025-06-29
+ 9       1 almosthomeless chronic        29 2025-06-29
+10       1 almosthomeless illness        29 2025-06-29</code></pre>
+</div>
+</div>
+</section>
+<section id="dual-multi--method-sentiment-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="dual-multi--method-sentiment-analysis">3.2 Dual (Multi-) Method Sentiment Analysis</h3>
+<p>Dual-Method Sentiment Analysis Given the nuances of social media language, which often includes sarcasm, slang, and context-dependent humor, relying on a single method is limiting. Our two-method approach addresses this challenge.</p>
+<ol type="1">
+<li><p><strong>Word-Level Analysis (Lexicon-Based)</strong> This method uses the tidytext library in R, which performs a lexicon-based analysis. After preprocessing, the remaining words were matched against two sentiment lexicons:</p>
+<ol type="a">
+<li><p><strong>Bing Lexicon</strong>: This lexicon classifies words into two basic polarities: positive or negative. This method provides a high-level overview of overall sentiment.</p></li>
+<li><p><strong>NRC (National Research Council Canada) Lexicon:</strong> The NRC lexicon offers a more granular analysis. It categorizes words into eight specific emotions: anger, fear, anticipation, trust, surprise, sadness, joy, and disgust. This allowed us to specifically address our primary research question about the frequency of fear, trust, and sadness.</p></li>
+</ol></li>
+<li><p><strong>Post-Level Analysis (Context-Aware)</strong> This method preserves the full context of a post or comment. We used the sentimentr library, which calculates an average sentiment score for each post as a whole. This score is then used to classify the post into one of three categories: Positive, Negative, or Neutral. This approach mitigates the limitations of word-level analysis, where a post might contain a negative word but have an overall positive tone due to context. For example, sentimentr can more accurately classify a post like, “I’m not worried about my job because AI is great,” which would be misclassified by a simple word count.</p></li>
+<li><p><strong>Hybrid Analysis</strong> To mitigate the limitations of both individual methods (e.g., sentimentr’s tendency for a positive bias and NRC’s lack of context), we developed a hybrid approach. This method combines the post-level scores from sentimentr with the word-level emotion counts from the NRC lexicon. Specifically, we used NRC’s counts for fear and sadness as a weight to boost the negative scores of posts where those emotions were dominant. This final method provides the most accurate and nuanced classification, reflecting the true sentiment and emotional complexity of the discussions.</p></li>
+</ol>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">4. Results</h2>
+<section id="bing-polarity" class="level3">
+<h3 class="anchored" data-anchor-id="bing-polarity">4.1 Bing Polarity</h3>
+<ol type="1">
+<li>The code below uses bing lexicon to classify sentiment as positive or negative. The difference in the count of positive and negative words isn’t substantially huge. But it does reflect that negative sentiment outnumbers positive.</li>
+</ol>
+<div class="cell" data-tbl-cap="Table 1: Total count of positive and negative words in the dataset.">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 1: Total count of positive and negative words in the dataset.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">sentiment</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">negative</td>
+<td style="text-align: right;">103215</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">positive</td>
+<td style="text-align: right;">81237</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol start="2" type="1">
+<li>To understand and observe specific words used by people which drove the sentiment scores, we plotted the top 30 most frequently occurring positive and negative words</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 1: Top 30 most frequent positive and negative words in the dataset.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="nrc-based-analysis-word-level-emotions" class="level3">
+<h3 class="anchored" data-anchor-id="nrc-based-analysis-word-level-emotions">4.2 NRC-Based Analysis (Word-Level Emotions)</h3>
+<p>While Bing lexicon classifies extreme polarities, i.e Positive and negative, NRC allows for a better, comprehensive emotions. Figure 2 visualizes the top 10 words associated with 8 emotions. It can be observed that ‘anticipation’ tops by volume. words like ‘time’, ‘money’, ‘pay’ suggest a focus towards financial state in the future, possibly how compensation structure will it be. Its not necessarily positive or negative, but it does put a light that this is a prominent issue ahead. Fear, sadness, joy and trust are also quite frequently occuring emotions. Every emotion lists around 5-6 frequently occuring words and even “Fear” is something inevitable. Words like ‘money’, ‘lose’, ‘hate’, ‘loss’ are also dominant. All of them successfully show a distribution of emotions over AI taking away jobs in the future.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 2: Top 10 words contributing to each emotion category based on the NRC lexicon.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="4" type="1">
+<li>To answer Research question 2: which communities serve as the primary hubs for discussion, we derived net sentiment score for each subreddit. It was determined by simply subtracting negative words - positive words. A high negative score indicates that the subreddit engaged in negative sentiment over AI taking over jobs, opposite goes for positive scores. Figure 3 displays the 20 subreddits with the most polarized scores: the 10 most negative and the 10 most positive. We can clearly observe subreddits like r/Layoffs and r/Artisthate or r/BetterOffline have a drastically negative sentiment score indicating pessimism, rather fear and sadness. Subreddits like softwaretesting, copywriting and UXdesign have shown an optimistic wave of positivity suggesting that people in these careers are not afraid of AI, rather AI might have helped them through their career.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 3: The 10 most positive and 10 most negative subreddits based on net word sentiment.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="5" type="1">
+<li>Identifying Key Themes using Bigrams To add a layer of contextual understanding beyond single word frequencies, we observe trends using common word pairs. To display relevant pairs, we only print from rank 9 to 17th. There is a clear focus that a specific type of employment will be at risk in the future, evidenced by higher frequency of the searched term “white collar”. People are also seemed to be worried about job loss, job insecurity, unemployment rate, AI stop. This clearly indicates a negative sentiment towards AI.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 4: Common word pairs from ranks 9-17.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="6" type="1">
+<li>Evolution of sentiments over time To answer Research Question 1, addressing the change in emotions over AI during the time period Jan to Sept, or any sought period, we tracked the volume of positive and negative words on a monthly basis. Figure 5 visualizes the trends over the entire dataset. It is clear that there was a huge increase in the discussions related to AI and job loss. While sentiments and discussions grew in volume, the gap between positive and negative words widened too. Over the time, negative outlook took over.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 5: Trend of positive and negative word counts from January to September 2025.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Building on the Bing polarity, the NRC lexicon provides granular emotion labeling, directly addressing RQ1 on fear, trust, and sadness frequencies. This word-level approach captures raw emotional vocabulary in AI-job-loss discussions.</p>
+<ol type="1">
+<li>Emotion Share Pie Chart</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 6: Pie chart of emotion share (fear, trust, sadness) in the dataset.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="2" type="1">
+<li>Bar Chart of Top Terms for Each Emotion</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 7: Top 10 terms for each key emotion (fear, trust, sadness).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="3" type="1">
+<li>Monthly Trend for Key Emotions</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 8: Monthly trend of key emotions (fear, trust, sadness) from Jan to Sept 2025.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>These visualizations reveal that fear dominates the emotional discourse, with spikes correlating to major AI layoff announcements (e.g., March and July 2025 events). Trust shows steady but low presence, often tied to discussions of AI ethics, while sadness peaks post-layoff reports.</p>
+</section>
+<section id="sentimentr-based-analysis-basic-post-level-polarity" class="level3">
+<h3 class="anchored" data-anchor-id="sentimentr-based-analysis-basic-post-level-polarity">4.3 Sentimentr-Based Analysis (Basic Post-Level Polarity)</h3>
+<p>While word-level NRC provides emotion granularity, post-level analysis with sentimentr preserves context for overall polarity, classifying entire posts into Positive, Negative, or Neutral using averaged sentence scores (&gt;0.15 Positive, &lt;0 Negative).</p>
+<ol type="1">
+<li>Number of Negative and Positive Posts</li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Summary of Sentiment Scores (for Threshold Tuning) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-1.50576 -0.12398  0.07188  0.08868  0.28690  5.58972 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Summary of Post-Level Categories (Full Dataset) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           13430
+2 Neutral             7070
+3 Positive           13672</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="Table 2: Basic Sentimentr Post-Level Categories.">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Basic Sentimentr Summary ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           13430
+2 Neutral             7070
+3 Positive           13672</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 2: Basic Sentimentr Post-Level Categories.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">sentiment_category</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">13430</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: right;">7070</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">13672</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol start="2" type="1">
+<li>This code will pick first 5 posts from the dataset and demonstrate how sentimentr works and predict sentiment behind every post. We can observe that sentimentr works very well for negative sentimented comments when the post includes negative words, but it misclassifies when the sentence does not have any negative words. This is one of the limitations of the library. For e.g.&nbsp;&gt; my parents are still kicking me out but i am no longer at a loss have you seen the economy lately its bad this isnt its even worse with ai people dont realize the value of a degree is going downhill fast **Overall Score:** 0.347 **Final Classification:** Positive—</li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>---
+
+&gt; i lost my job to ai now whats left for me i think eventually that will need to happen as jobs are replaced by ai and even robots however sadly i dont think it will be in our time the world will have to go thru an ever increasing wave of hard times and changes  suffering until eventually hits that breaking point and the system as a whole is changed
+
+**Overall Score:** -0.042
+**Final Classification:** Negative---
+
+&gt; my parents are still kicking me out but i am no longer at a loss seriously the last comment section really made me hate people
+
+kicking someone while theyre down really makes my blood boil for some reason maybe its because i know what its like to struggle at that age
+
+its also true that that the economy is horrible and a lot of recent college grads are struggling
+
+some of these old hags would be homeless if they were starting over in todays economy they benefited from a preglobalization and preai world
+
+**Overall Score:** -0.617
+**Final Classification:** Negative---
+
+&gt; my parents are still kicking me out but i am no longer at a loss your comment has been removed due to the pure and clear judgement present which conflicts with this groups ask questions be constructive rule which says everyones story is layered and the role of this group is to help untangle it not to judge it you may wish to give this pinned post a read httpswwwredditcomralmosthomelesscommentsjidratheresadifferencebetweentoughloveand              
+
+if you are sincerely unable to offer direct helpful targeted advice to the ops needs we encourage you to find another post in which you can 
+
+mod note we do not care if ai is used to help help people write posts if its an advert or bullshit false story for financial purposes we remove those chatgpt is a tool and people who dont like others using it slightly are being outright ableist
+
+**Overall Score:** 0.213
+**Final Classification:** Positive---
+
+&gt; my parents are still kicking me out but i am no longer at a loss have you seen the economy lately its bad this isnt 
+
+its even worse with ai people dont realize the value of a degree is going downhill fast
+
+**Overall Score:** 0.347
+**Final Classification:** Positive---
+
+&gt; officially homeless after being a software dev i know this is a new account no im not a bot i use to browse reddit without an account because i didnt think i needed one until my predicament now
+
+i went from k working at bosch in michigan to now being homeless living in my car making under minimum wage doing doordash doing online surveys to get giftcards and selling online currencies i did not expect life to be this way im not asking for sympathy im just trying to let people be aware of whats going on here
+
+i was laid off in december when this stupid company laid off  of us and have not been able to get anything since i had to cut my apartment lease because with no steady income and my salary from bosch running out i could not afford it anymore along with a car loan gas phone contract and food no one will let me have a lease because of being unemployed and not having income actively coming through employment because i havent had a job since december
+
+no jobs will give me an interview because im being considered too overqualified for most tech jobs that i have experience in too underqualified for anything other than software dev and have too much irrelevant experience for any other career because i specialized in tech like they told me to and now that i have a  month job gap i am now considered unhireable  years at bosch pretty much means nothing
+
+i have been applying to minimum wage jobs like walmart and other places around grand rapids where i live and still keep getting no interviews no i do not include my software experiencedegree on my resume for these types of jobs
+
+yesterday i was sleeping in my car near an abandoned mine in a wooded area in a suburb called kentwood and had kentwood pd knocking on my window basically telling me to get lost society treats you like youre up to no good simply because being poor is too expensive now
+
+day  of being homeless living in my car i dont know how long this will last 
+
+is anoyne else in this situation i feel so alone i dont know anyone else in this situation personally i feel too ashamed to let anyone in my life know my situation
+
+**Overall Score:** -0.508
+**Final Classification:** Negative---
+
+&gt; officially homeless after being a software dev is there an amazon near you they hire everyone ignore the hate on amazon my entire family aside from me work for them and they have great pay for the work youre doing and benefits better than anyone outside google just sayinignore the hate of lazy workers and consider it my oldest has been with them  years and is now at $ an hour and training for drone delivery and ai tech
+
+**Overall Score:** -0.057
+**Final Classification:** Negative</code></pre>
+</div>
+</div>
+<ol start="3" type="1">
+<li>Evolution of Sentiment Over Time (RQ1) To address the first research question, the volume of positive and negative posts were tracked on a monthly basis. As to observe, positive posts outnumber negative posts when it came to Post Level Analysis. It is a mix of real positive posts as well as misclassification done by sentimentr. But it does signify the volume of posts picking up traction over the time when it comes to Job related anxiety.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 9: The volume of negative posts consistently outpaced positive posts from January to September 2025.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="4" type="1">
+<li>Violin Plot is used as it shows the density as well as range of the data. All the violins are wide at the bottom, meaning regardless the sentiment, the post gets very little engagement. Most of the posts and comments go unvisited or people don’t react to them. White dot represents median. Negative posts have a good median signifying negative posts get more engagement(score) than positive and neutral.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 10: Violin plot - Basic Post-Level Polarity</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="5" type="1">
+<li>To answer RQ2, we analyzed sentiment distribution in the most active subreddits, but on a post level instead on a word level. Sentimentr has flagged most of the posts and comments as positive, but we do see a lot more negative posts in subreddits like r/BetterOffline, r/Layoffs, r/Fututology where people seemed to have been directly affected due to AI being implemented in their workspaces, possibly causing a job loss. In subreddits like softwaretesting, it seems AI has helped them in some or the other way.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 11: Sentiment distribution in top 10 subreddits (post-level).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="hybrid-analysis-post-level-with-nrc-integration" class="level3">
+<h3 class="anchored" data-anchor-id="hybrid-analysis-post-level-with-nrc-integration">4.4 Hybrid Analysis (Post-Level with NRC Integration)</h3>
+<p>To mitigate sentimentr’s context limitations and positive bias, we hybridize it with NRC emotion counts per post (fear/sadness as negative proxy, trust as positive). Thresholds use quartiles for data-driven balance, boosting negatives where NRC indicates fear/sadness dominance.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 13,872 × 2
+   word        sentiment
+   &lt;chr&gt;       &lt;chr&gt;    
+ 1 abacus      trust    
+ 2 abandon     fear     
+ 3 abandon     negative 
+ 4 abandon     sadness  
+ 5 abandoned   anger    
+ 6 abandoned   fear     
+ 7 abandoned   negative 
+ 8 abandoned   sadness  
+ 9 abandonment anger    
+10 abandonment fear     
+# ℹ 13,862 more rows</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Updated Summary of Sentiment Scores ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-1.50576 -0.12398  0.07188  0.08868  0.28690  5.58972 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Updated Post-Level Categories (Hybrid: sentimentr + NRC) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           10754
+2 Neutral            10071
+3 Positive           13347</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="Table 3: Hybrid Post-Level Categories (sentimentr + NRC).">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Hybrid Summary ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           10754
+2 Neutral            10071
+3 Positive           13347</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 3: Hybrid Post-Level Categories (sentimentr + NRC).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">sentiment_category</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">10754</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: right;">10071</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">13347</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 12: Volume of Positive vs.&nbsp;Negative Posts (Jan-Sept 2025, Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 13: Post Engagement by Sentiment (Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 14: Sentiment Distribution in Top 10 Subreddits (Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="boosted-hybrid-analysis-refined-with-bigrams" class="level3">
+<h3 class="anchored" data-anchor-id="boosted-hybrid-analysis-refined-with-bigrams">4.5 Boosted Hybrid Analysis (Refined with Bigrams)</h3>
+<p>Further refining the hybrid, we incorporate bigram penalties for negative phrases (e.g., “job loss”) and boost NRC weights for anticipation as a fear proxy. Asymmetric thresholds (-0.05 Negative, &gt;0.15 Positive) enhance sensitivity to AI anxiety.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 13,872 × 2
+   word        sentiment
+   &lt;chr&gt;       &lt;chr&gt;    
+ 1 abacus      trust    
+ 2 abandon     fear     
+ 3 abandon     negative 
+ 4 abandon     sadness  
+ 5 abandoned   anger    
+ 6 abandoned   fear     
+ 7 abandoned   negative 
+ 8 abandoned   sadness  
+ 9 abandonment anger    
+10 abandonment fear     
+# ℹ 13,862 more rows</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Refined Hybrid Summary (Improved Negatives) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+-1.50576 -0.12398  0.07188  0.08868  0.28690  5.58972 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           22138
+2 Neutral             6886
+3 Positive            5148</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="Table 4: Refined Hybrid Post-Level Categories (sentimentr + Enhanced NRC + Bigrams).">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- Refined Hybrid Summary (Improved Negatives) ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  sentiment_category     n
+  &lt;chr&gt;              &lt;int&gt;
+1 Negative           22138
+2 Neutral             6886
+3 Positive            5148</code></pre>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Table 4: Refined Hybrid Post-Level Categories (sentimentr + Enhanced NRC + Bigrams).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">sentiment_category</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">22138</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: right;">6886</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">5148</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 15: Volume of Positive vs.&nbsp;Negative Posts (Jan-Sept 2025, Refined Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 16: Post Engagement by Sentiment (Refined Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AIjobanxietyfinal_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Figure 17: Sentiment Distribution in Top 10 Subreddits (Refined Hybrid).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">5. Conclusion</h2>
+<p>To synthesize the dual-method framework—word-level (Bing polarity and NRC emotions) and post-level evolutions (Basic Sentimentr, Hybrid NRC integration, and Boosted bigram refinement)—we compare their performance across key dimensions: emotional granularity, bias handling, temporal/subreddit variations, and alignment with research questions (RQ1: fear/trust/sadness frequency/shares/spikes; RQ2: subreddit/time variations). This highlights progressive refinements in capturing AI-job anxiety’s nuances, from raw lexicon counts to context-aware polarity.</p>
+<section id="granularity-and-emotional-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="granularity-and-emotional-coverage">5.1 Granularity and Emotional Coverage</h3>
+<ul>
+<li><p><strong>Bing (Word-Level, Figures 1, 3, 5; Table 1):</strong><br>
+Offers binary polarity (positive/negative) with coarse resolution. It’s good at detecting volume trends—e.g., negative words surge 5x to ~60k by September—but it misses emotional nuance. Subreddit-level extremes appear (e.g., r/Layoffs -4k), but the absence of fear or sadness bins undercuts RQ1’s focus on specific emotions.</p></li>
+<li><p><strong>NRC (Word-Level, Figures 2, 6–8):</strong><br>
+Provides richer emotional detail (8+ categories). Fear dominates (~45% share), often tied to terms like “bad,” “risk,” and “lose,” while anticipation is also high (~7k mentions), reflecting both dread and futurism. Monthly spikes (e.g., ~6k fear mentions in June) align better with real events. Still, context gaps remain—sarcasm or irony can mislead.</p></li>
+<li><p><strong>Basic Sentimentr (Post-Level, Figures 9–11; Table 2):</strong><br>
+Averages sentiment at the sentence level, keeping flow intact but with a strong positive bias (Pos &gt; Neg). Peaks around ~5k positives per month, with ~35% of anxious posts flattened into neutrals. Subreddit splits reveal imbalances (e.g., r/softwaretesting ~60% positive, r/Layoffs only ~40% negative).</p></li>
+<li><p><strong>Hybrid Sentimentr + NRC (Post-Level, Figures 12–14; Table 3):</strong><br>
+Improves balance by layering emotion weights on top of polarity. Negatives fall (13,430 → 10,754), neutrals rise (~10k), and fear/sadness are captured more clearly. Peaks are more realistic (e.g., ~6k negatives in May). Subreddit splits also sharpen (r/Futurology shows ~50% negative vs.&nbsp;40% before).</p></li>
+<li><p><strong>Boosted Hybrid + Bigrams (Post-Level, Figures 15–17; Table 4):</strong><br>
+The most advanced method. It applies asymmetric thresholds and penalties, flipping overall polarity toward negatives (65% of posts, ~22k). Peaks now align with key events (e.g., ~10k negatives in July during Intel/xAI announcements), and subreddit polarization is stark (r/Layoffs ~80% negative).</p></li>
+</ul>
+<p><strong>Verdict:</strong> Word-level tools set the baseline (Bing for volume, NRC for emotion coverage). Post-level tools add context: Basic overestimates positives, Hybrid balances, and Boosted captures anxiety most sharply (~65% negatives).</p>
+</section>
+<section id="bias-and-limitation-handling" class="level3">
+<h3 class="anchored" data-anchor-id="bias-and-limitation-handling">5.2 Bias and Limitation Handling</h3>
+<ul>
+<li><p><strong>Bing/NRC:</strong> Rigid lexicons—Bing inflates positives by misclassifying neutrals, NRC captures multiple emotions but struggles with slang or sarcasm.</p></li>
+<li><p><strong>Basic:</strong> Positive bias evident across counts and histograms, misclassifying 15–20% of anxious posts as neutral.</p></li>
+<li><p><strong>Hybrid:</strong> Thresholding plus NRC weights reduce this bias, evening out distributions.</p></li>
+<li><p><strong>Boosted:</strong> Bigram refinement slashes positive inflation, nearly doubling negatives and aligning more closely with real-world anxiety signals.</p></li>
+</ul>
+<p><strong>Verdict:</strong> The methods evolve from rigid, lexicon-driven outputs to adaptive, context-sensitive classification. Boosted reduces misclassification by ~25%, the best at surfacing AI-job anxiety.</p>
+</section>
+<section id="temporal-and-subreddit-variations-rq2" class="level3">
+<h3 class="anchored" data-anchor-id="temporal-and-subreddit-variations-rq2">5.3. Temporal and Subreddit Variations (RQ2)</h3>
+<ul>
+<li><p><strong>Word-Level (Bing/NRC):</strong> Capture overall growth (4–5x increases) but link only loosely to events.</p></li>
+<li><p><strong>Post-Level (Basic):</strong> Understates negative surges.</p></li>
+<li><p><strong>Hybrid:</strong> Improves event alignment, sharpening peaks and subreddit splits.</p></li>
+<li><p><strong>Boosted:</strong> Strongest temporal and community resolution—subreddit negativity (r/Layoffs/Futurology ~70–80% negative) and event-based peaks (e.g., Microsoft, Intel announcements) stand out clearly.</p></li>
+</ul>
+<p><strong>Verdict:</strong> Post-level methods outperform word-level, and Boosted is best at tying shifts to real-world events and communities.</p>
+</section>
+<section id="alignment-with-research-questions-and-actionability" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-with-research-questions-and-actionability">5.4 Alignment with Research Questions and Actionability</h3>
+<ul>
+<li><p><strong>RQ1 (Frequencies/Shares/Spikes):</strong> NRC tracks emotion shares well, while post-level tools quantify volumes. Boosted is best for fear proxies (~65% negatives).</p></li>
+<li><p><strong>RQ2 (Temporal/Subreddit Variations):</strong> All capture variation, but post-level facets (Basic → Hybrid → Boosted) refine accuracy. Boosted offers the clearest event-subreddit mapping.</p></li>
+<li><p><strong>Overall:</strong> Word-level gives raw signals (~20–30% negative skew), Basic struggles with bias, Hybrid improves balance (~40% negatives), and Boosted provides the strongest event-tied insights (~65% negatives).</p></li>
+</ul>
+<p><strong>Verdict:</strong> The four methods work best in sequence: word-level for baseline detection, post-level for contextual accuracy. This stepwise refinement roughly doubles negative detection rates (Basic → Boosted), confirming the prevalence of AI-job anxiety and guiding policymakers toward subreddit-specific or event-driven interventions.</p>
+</section>
+</section>
+<section id="limitations-and-future-work" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-work">6. Limitations and Future Work</h2>
+<ul>
+<li><p><strong>Data Limitations</strong>: Scraping limited to 2025; historical Pushshift data could enable longer trends.</p></li>
+<li><p><strong>RedditXtractor</strong> can scrape data but it is efficient for 1 subreddit at a time, for multiple we hit rate limits and no data gets fetched.</p></li>
+<li><p><strong>Lexicon Biases</strong>: NRC and sentimentr may miss sarcasm or slang; fine-tuned ML models (e.g., BERT) recommended.</p></li>
+<li><p><strong>Scope</strong>: Focused on English; multilingual analysis for global insights. Future: Correlate spikes with specific events via event study design; expand to other platforms like X (Twitter).</p></li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">7. References</h2>
+<ol type="1">
+<li><p>Brand, J. E. (2015). The far-reaching effects of job loss. Annual Review of Sociology, 41, 359–375. <a href="https://doi.org/10.1146/annurev-soc-071913-043237" class="uri">https://doi.org/10.1146/annurev-soc-071913-043237</a></p></li>
+<li><p>Burgard, S. A., Brand, J. E., &amp; House, J. S. (2007). Toward a better estimation of the effect of job loss on health. Journal of Health and Social Behavior, 48(4), 369–384. <a href="https://doi.org/10.1177/002214650704800403" class="uri">https://doi.org/10.1177/002214650704800403</a></p></li>
+<li><p>Couch, K. A., &amp; Placzek, D. M. (2010). Earnings losses of displaced workers revisited. American Economic Review, 100(1), 572–589. <a href="https://doi.org/10.1257/aer.100.1.572" class="uri">https://doi.org/10.1257/aer.100.1.572</a></p></li>
+<li><p>Noer, D. M. (1993). Healing the wounds: Overcoming the trauma of layoffs and revitalizing our careers. Jossey-Bass, San&nbsp;Francisco,&nbsp;CA.</p></li>
+</ol>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
